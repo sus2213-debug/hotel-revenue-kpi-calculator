@@ -1,0 +1,55 @@
+name: Build Windows app
+
+# Runs when a version tag like v1.0.0 is pushed, or by hand from the Actions tab.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt pyinstaller
+
+      - name: Build the app with PyInstaller
+        run: >
+          pyinstaller --noconfirm --windowed --name HotelKPIStudio
+          --icon assets/icon.ico
+          --add-data "data;data"
+          --add-data "assets;assets"
+          app.py
+
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+
+      - name: Build the installer
+        shell: pwsh
+        run: |
+          $version = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME.TrimStart("v") } else { "1.0.0" }
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" installer.iss
+
+      - name: Save installer as a download
+        uses: actions/upload-artifact@v4
+        with:
+          name: HotelKPIStudio-Setup
+          path: installer_output/*.exe
+
+      - name: Publish a GitHub Release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: installer_output/*.exe
+          body: |
+            Windows installer for Hotel KPI Studio.
+            Download the Setup file below, run it and follow the steps.
