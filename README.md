@@ -61,7 +61,7 @@ RevPAR    : $138.46      RevPAR    : $226.47
 
 ```
 date,rooms_available,rooms_sold,room_revenue
-2026-11-01,120,103,25945.40
+2026-11-01,120,105,30121.55
 ```
 
 ## Skills used
