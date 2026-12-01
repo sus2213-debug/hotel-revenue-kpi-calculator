@@ -1,9 +1,9 @@
 name: Build Windows app
 
-# Runs when a version tag like v1.0.0 is pushed, or by hand from the Actions tab.
+# Runs when you publish a Release on GitHub, or by hand from the Actions tab.
 on:
-  push:
-    tags: ["v*"]
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -46,10 +46,7 @@ jobs:
           path: installer_output/*.exe
 
       - name: Publish a GitHub Release
-        if: github.ref_type == 'tag'
+        if: github.event_name == 'release'
         uses: softprops/action-gh-release@v2
         with:
           files: installer_output/*.exe
-          body: |
-            Windows installer for Hotel KPI Studio.
-            Download the Setup file below, run it and follow the steps.

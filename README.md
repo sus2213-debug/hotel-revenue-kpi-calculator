@@ -64,7 +64,7 @@ python app.py
 - Replace `assets/logo.png` (72×72 px) with your own logo and `assets/icon.ico` with your own app icon.
 
 ### How the installer is built
-GitHub Actions (`.github/workflows/build.yml`) builds the app with **PyInstaller** and packs it into a Windows installer with **Inno Setup** each time a version tag like `v1.0.1` is pushed.
+GitHub Actions (`.github/workflows/build.yml`) builds the app with **PyInstaller** and packs it into a Windows installer with **Inno Setup** each time a new Release (for example `v1.0.1`) is published.
 
 ## How to run the command-line version
 
